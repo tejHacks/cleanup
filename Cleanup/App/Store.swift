@@ -11,6 +11,7 @@ final class Store {
     var selected: Set<String> = []
     var disk = Disk.space()
     var lastOutcome: Cleaner.Outcome?
+    var pane: Pane? = .overview
 
     var selectedItems: [Item] { result?.items.filter { selected.contains($0.id) } ?? [] }
     var selectedSize: Int64 { selectedItems.reduce(0) { $0 + $1.size } }

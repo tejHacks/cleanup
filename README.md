@@ -1,6 +1,17 @@
+<img src="docs/icon.png" width="96" alt="Cleanup icon" />
+
 # Cleanup
 
 A native macOS app (SwiftUI) that finds the stuff eating your disk — mostly developer leftovers — and clears it, on a schedule if you like.
+
+<img src="docs/screenshots/01-overview.png" width="640" alt="Overview: disk usage and what's taking space" />
+<img src="docs/screenshots/03-builds.png" width="640" alt="Build outputs with items selected" />
+
+## Install
+
+Download **Cleanup-1.0.0.dmg** from [Releases](https://github.com/tejHacks/cleanup/releases), open it and drag Cleanup into Applications.
+
+It isn't notarized yet, so the first time macOS will say it can't check the developer: **right-click Cleanup → Open → Open**. After that it opens normally.
 
 ## What it finds
 
@@ -33,6 +44,8 @@ Settings → *Check on a set date*: daily, weekly (pick the day) or monthly, at 
 
 ## Build
 
+`scripts/make-dmg.sh` builds a Release app and the DMG. Or by hand:
+
 ```sh
 brew install xcodegen
 xcodegen generate
@@ -40,6 +53,6 @@ xcodebuild -project Cleanup.xcodeproj -scheme Cleanup -configuration Release -de
 open build/dd/Build/Products/Release/Cleanup.app
 ```
 
-From Terminal, `Cleanup.app/Contents/MacOS/Cleanup --scan-report` prints what it would find without changing anything.
+From Terminal, `Cleanup.app/Contents/MacOS/Cleanup --scan-report` prints what it would find without changing anything, and `--trash <category> [--except name,name] [--stale]` moves one category to the Trash (categories: dependencies, builds, xcode, gradle, packageCaches, appCaches, downloads, emulators).
 
 Requires macOS 15+.

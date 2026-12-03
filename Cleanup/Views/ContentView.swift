@@ -7,12 +7,12 @@ enum Pane: Hashable {
 
 struct ContentView: View {
     @Environment(Store.self) private var store
-    @State private var section: Pane? = .overview
     @State private var confirming = false
 
     var body: some View {
+        @Bindable var store = store
         NavigationSplitView {
-            List(selection: $section) {
+            List(selection: $store.pane) {
                 Label("Overview", systemImage: "gauge.with.dots.needle.33percent").tag(Pane.overview)
                 Section("Found") {
                     ForEach(Category.allCases) { c in
@@ -30,10 +30,12 @@ struct ContentView: View {
                 }
             }
             .navigationSplitViewColumnWidth(min: 230, ideal: 250)
+            .scrollContentBackground(Snapshot.active ? .hidden : .automatic)
+            .background(Snapshot.active ? Color(nsColor: .windowBackgroundColor) : .clear)
         } detail: {
             Group {
-                switch section ?? .overview {
-                case .overview: OverviewView(section: $section)
+                switch store.pane ?? .overview {
+                case .overview: OverviewView(section: $store.pane)
                 case .category(let c): CategoryView(category: c)
                 }
             }
@@ -71,7 +73,8 @@ struct ContentView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(.bar)
+        .background(Color(nsColor: .windowBackgroundColor))
+        .overlay(alignment: .top) { Divider() }
     }
 }
 
@@ -169,7 +172,7 @@ struct OverviewView: View {
                             .background(.quaternary, in: RoundedRectangle(cornerRadius: 9))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(c.title).font(.headline)
-                            Text("\(r.items(in: c).count) items\(c.autoCleanable ? " · safe to rebuild" : "")")
+                            Text("\(r.items(in: c).count) \(r.items(in: c).count == 1 ? "item" : "items")\(c.autoCleanable ? " · safe to rebuild" : "")")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()

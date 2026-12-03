@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		114A86CFB91A354B42E76BF9 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E7C38CD67E00CB4D9156C5 /* Main.swift */; };
 		24FC79318D1C005D880B5074 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61152E56A419BD31EFA31655 /* SettingsView.swift */; };
+		369D080E34DF347E69CA5454 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CF7EEE05388A77539D0578FC /* Assets.xcassets */; };
 		3986866AFA665023121B7E85 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AA4139EF3E907152B498E0A /* ContentView.swift */; };
 		3D5B4956E01423D721A560AF /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E9BBDAE7111AB6EFCAB18AA /* Scanner.swift */; };
 		82BA1F228E7CAFD652E4C8C0 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F23712969A995A2DCBE5AE /* Store.swift */; };
@@ -16,6 +17,7 @@
 		CA9BFE5F5CB54D502DA86A34 /* Cleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2FA5A7252018D4B8B9D6EE1 /* Cleaner.swift */; };
 		ECB030AF70676062499AA630 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB30322B0086E52CD29D7A6E /* Preferences.swift */; };
 		F3E10B64101F933B5FA994B4 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D128D24514D9B5982037CE2 /* Models.swift */; };
+		FF609221EC7074439EC6ECF6 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B3BE435CA0311AA7F4584C /* Snapshot.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,7 +30,9 @@
 		985799007D5DCF34D4D79EE5 /* Cleanup.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cleanup.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2FA5A7252018D4B8B9D6EE1 /* Cleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cleaner.swift; sourceTree = "<group>"; };
 		BB30322B0086E52CD29D7A6E /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		CF7EEE05388A77539D0578FC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D1F23712969A995A2DCBE5AE /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		E4B3BE435CA0311AA7F4584C /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
 		E9E7C38CD67E00CB4D9156C5 /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -62,6 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				E9E7C38CD67E00CB4D9156C5 /* Main.swift */,
+				E4B3BE435CA0311AA7F4584C /* Snapshot.swift */,
 				D1F23712969A995A2DCBE5AE /* Store.swift */,
 			);
 			path = App;
@@ -70,6 +75,7 @@
 		CFF7F10951B45D369A8E4B71 /* Cleanup */ = {
 			isa = PBXGroup;
 			children = (
+				CF7EEE05388A77539D0578FC /* Assets.xcassets */,
 				4DDB970780423630878CDAAF /* Info.plist */,
 				B5D090394E2F14E883C879A6 /* App */,
 				EB9C0201836028D5352D340B /* Core */,
@@ -98,6 +104,7 @@
 			buildConfigurationList = 7E6F56FF3BD9FA037420C2AF /* Build configuration list for PBXNativeTarget "Cleanup" */;
 			buildPhases = (
 				256BBD429C2FA51712305BD8 /* Sources */,
+				9270054710AAC13E48AF85BF /* Resources */,
 			);
 			buildRules = (
 			);
@@ -143,6 +150,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		9270054710AAC13E48AF85BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				369D080E34DF347E69CA5454 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		256BBD429C2FA51712305BD8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -156,6 +174,7 @@
 				3D5B4956E01423D721A560AF /* Scanner.swift in Sources */,
 				AE37A4540B646406F59A54AC /* Schedule.swift in Sources */,
 				24FC79318D1C005D880B5074 /* SettingsView.swift in Sources */,
+				FF609221EC7074439EC6ECF6 /* Snapshot.swift in Sources */,
 				82BA1F228E7CAFD652E4C8C0 /* Store.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
