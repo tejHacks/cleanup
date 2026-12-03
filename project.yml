@@ -1,0 +1,33 @@
+name: Cleanup
+options:
+  bundleIdPrefix: com.olateju
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: NO
+    DEAD_CODE_STRIPPING: YES
+targets:
+  Cleanup:
+    type: application
+    platform: macOS
+    sources: [Cleanup]
+    info:
+      path: Cleanup/Info.plist
+      properties:
+        CFBundleDisplayName: Cleanup
+        CFBundleName: Cleanup
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "15.0"
+        NSHumanReadableCopyright: "© 2026 Olateju"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.olateju.cleanup
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_APP_SANDBOX: NO
